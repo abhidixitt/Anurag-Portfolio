@@ -36,7 +36,8 @@
     .wrap { width: min(var(--content), calc(100% - 40px)); margin-inline: auto; }
     .topbar { border-bottom: 1px solid var(--line); background: rgba(255,255,255,.92); }
     .nav { min-height: 70px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-    .brand { color: var(--ink); text-decoration: none; font-size: 1.05rem; font-weight: 750; letter-spacing: -.03em; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-size: 1.05rem; font-weight: 750; letter-spacing: -.03em; }
+    .brand-avatar { width: 34px; height: 34px; flex: none; border: 1px solid var(--line); border-radius: 50%; object-fit: cover; background: #e9edf2; }
     .nav-links { display: flex; flex-wrap: wrap; gap: 22px; }
     .nav-links a { color: var(--muted); text-decoration: none; font-size: .92rem; font-weight: 600; }
     .nav-links a:hover { color: var(--accent); }
@@ -74,7 +75,11 @@
     .project { overflow: hidden; padding: 0; }
     .project-image { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; background: #e9edf2; border-bottom: 1px solid var(--line); }
     .project-image.contain { object-fit: contain; padding: 10px; background: #111827; }
+    .project-video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #111827; border-bottom: 1px solid var(--line); }
     .project-content { padding: 20px; }
+    .project-title { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+    .project-title h3 { margin: 0; }
+    .project-icon { width: 44px; height: 44px; flex: none; padding: 3px; border-radius: 12px; object-fit: contain; background: #eaf1ff; }
     .project-content p { min-height: 5.1em; margin-bottom: 12px; color: var(--muted); }
     .project-links { display: flex; flex-wrap: wrap; gap: 14px; font-size: .91rem; font-weight: 700; }
     .education-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
@@ -102,6 +107,7 @@
       .nav-links { gap: 8px 16px; }
       .nav-links a { font-size: .85rem; }
       .projects { grid-template-columns: 1fr; }
+      .project { padding: 0; }
       .project-image { aspect-ratio: 16 / 9; }
       .project-image.contain { aspect-ratio: 16 / 9; }
       .panel, .card, .project-content { padding: 18px; }
@@ -113,7 +119,7 @@
 <body>
   <header class="topbar">
     <nav class="nav wrap" aria-label="Main navigation">
-      <a class="brand" href="#top">Anurag Dixit</a>
+      <a class="brand" href="#top"><img class="brand-avatar" src="images/avatar-previous.webp" width="34" height="34" alt="">Anurag Dixit</a>
       <div class="nav-links">
         <a href="#about">About</a>
         <a href="#experience">Experience</a>
@@ -201,45 +207,52 @@
         <div class="section-heading">
           <p class="eyebrow">Selected work</p>
           <h2 id="projects-title">Projects built to solve real tasks</h2>
-          <p>Each project links to its source. CIPET GYAN also has a live website.</p>
+          <p>Watch the project walkthroughs here, or open the source code where available.</p>
         </div>
         <div class="projects">
           <article class="card project">
-            <img class="project-image" src="images/work-cipetgyan.jpg" width="1200" height="750" alt="Plastic processing equipment in an industrial facility" loading="lazy" decoding="async">
+            <video class="project-video" controls playsinline preload="none" poster="images/poster-cipet.webp" aria-label="CIPET GYAN website walkthrough"><source src="images/CIPET_GYAN_Smooth_Motion.mp4" type="video/mp4">Your browser cannot play this video.</video>
             <div class="project-content">
-              <h3>CIPET GYAN</h3>
+              <div class="project-title"><h3>CIPET GYAN</h3></div>
               <p>A learning platform for CIPET students with study resources, video learning, mock tests, and career support.</p>
               <div class="project-links"><a href="https://cipetgyan.me/">Live website</a><a href="https://github.com/abhidixitt/CIPET-GYAN-WEBSITE">Source code</a></div>
             </div>
           </article>
           <article class="card project">
+            <video class="project-video" controls playsinline preload="none" poster="images/poster-arrowquill.webp" aria-label="ArrowQuill project walkthrough"><source src="images/ArrowQuill_Widescreen_Promo.mp4" type="video/mp4">Your browser cannot play this video.</video>
+            <div class="project-content">
+              <div class="project-title"><h3>ArrowQuill</h3></div>
+              <p>An arrow-based puzzle journal with a guided path-clearing journey and themed worlds.</p>
+            </div>
+          </article>
+          <article class="card project">
             <img class="project-image" src="images/preview-milklog.jpg" width="1280" height="800" alt="MilkLog monthly diary showing its daily summary and bill totals" loading="lazy" decoding="async">
             <div class="project-content">
-              <h3>MilkLog</h3>
+              <div class="project-title"><img class="project-icon" src="images/icon-milklog.webp" width="44" height="44" alt=""><h3>MilkLog</h3></div>
               <p>An offline Flutter milk diary for tracking daily quantities, monthly bills, payments, and backups.</p>
               <div class="project-links"><a href="https://github.com/abhidixitt/Milk-log">Source code</a></div>
             </div>
           </article>
           <article class="card project">
-            <img class="project-image" src="images/preview-repx.jpg" width="1280" height="800" alt="REP X workout overview for back and biceps" loading="lazy" decoding="async">
+            <video class="project-video" controls playsinline preload="none" poster="images/poster-repx.webp" aria-label="REP X app walkthrough"><source src="images/REPX_Widescreen_Promo.mp4" type="video/mp4">Your browser cannot play this video.</video>
             <div class="project-content">
-              <h3>REP X</h3>
+              <div class="project-title"><h3>REP X</h3></div>
               <p>An offline workout companion with weekly guidance, a 71-exercise catalogue, and muscle group details.</p>
               <div class="project-links"><a href="https://github.com/abhidixitt/Rep-X">Source code</a></div>
             </div>
           </article>
           <article class="card project">
-            <img class="project-image contain" src="images/work-intpatient.png" width="512" height="512" alt="INT PATEINT app mark" loading="lazy" decoding="async">
+            <video class="project-video" controls playsinline preload="none" poster="images/poster-intpatient.webp" aria-label="INT PATEINT app walkthrough"><source src="images/INT_PATEINT_Creative_Promo_V2.mp4" type="video/mp4">Your browser cannot play this video.</video>
             <div class="project-content">
-              <h3>INT PATEINT · Marengo edition</h3>
+              <div class="project-title"><img class="project-icon" src="images/work-intpatient.png" width="44" height="44" alt=""><h3>INT PATEINT · Marengo edition</h3></div>
               <p>An offline Android tool for preparing and organizing hospital treatment estimate PDFs.</p>
               <div class="project-links"><a href="https://github.com/abhidixitt/Int-patient">Source code</a></div>
             </div>
           </article>
           <article class="card project">
-            <img class="project-image contain" src="images/preview-mapcam.webp" width="640" height="640" alt="MapCam Studio app icon showing a location pin over a map" loading="lazy" decoding="async">
+            <video class="project-video" controls playsinline preload="none" poster="images/poster-mapcam.webp" aria-label="MapCam Studio app walkthrough"><source src="images/MapCamStudio_Widescreen_Promo.mp4" type="video/mp4">Your browser cannot play this video.</video>
             <div class="project-content">
-              <h3>MapCam Studio</h3>
+              <div class="project-title"><img class="project-icon" src="images/preview-mapcam.webp" width="44" height="44" alt=""><h3>MapCam Studio</h3></div>
               <p>A photo utility for adding an editable date, time, and map-style stamp before sharing.</p>
               <div class="project-links"><a href="https://github.com/abhidixitt/MapCam-studio">Source code</a></div>
             </div>
