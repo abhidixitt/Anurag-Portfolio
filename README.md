@@ -1,2 +1,22 @@
-![Screenshot (45)](https://github.com/user-attachments/assets/f50671bf-b5f0-4b48-976c-6f1a3c535cc5)
-live website link - https://anurag-dixit123.github.io/Anurag-Portfolio/
+# Anurag Dixit Portfolio
+
+Personal portfolio website for Anurag Dixit, featuring selected web and mobile projects, professional experience, education, and contact links.
+
+## Live site
+
+https://abhidixitt.github.io/Anurag-Portfolio/
+
+## Built with
+
+- HTML, CSS, and JavaScript
+- Bootstrap and jQuery
+
+## Run locally
+
+Open `index.html` in a browser, or serve this folder with any static file server.
+
+## Profiles and projects
+
+- GitHub: https://github.com/abhidixitt
+- LinkedIn: https://www.linkedin.com/in/anurag-dixitt
+- CIPET GYAN: https://cipetgyan.me/
