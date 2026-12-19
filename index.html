@@ -73,7 +73,6 @@
     .card p { margin-bottom: 0; color: var(--muted); }
     .projects { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
     .project { overflow: hidden; padding: 0; }
-    .project-feature { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(300px, .9fr); align-items: stretch; }
     .project-image { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; background: #e9edf2; border-bottom: 1px solid var(--line); }
     .project-image.contain { object-fit: contain; padding: 10px; background: #111827; }
     .project-video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #111827; border-radius: 12px; }
@@ -83,7 +82,7 @@
     .project-icon { width: 44px; height: 44px; flex: none; padding: 3px; border-radius: 12px; object-fit: contain; background: #eaf1ff; }
     .project-content p { min-height: 4.8em; margin-bottom: 12px; color: var(--muted); }
     .project-links { display: flex; flex-wrap: wrap; gap: 14px; font-size: .91rem; font-weight: 700; }
-    .milklog-stage { display: grid; min-height: 550px; place-items: center; padding: 28px; background: radial-gradient(ellipse at 50% 45%, #fff 0, #f1fafc 48%, #dceff5 100%); }
+    .milklog-stage { background: #edf7f9; }
     .phone-device { position: relative; width: min(58%, 220px); padding: 8px; border: 1px solid #65757d; border-radius: 36px; background: #111a20; box-shadow: 0 24px 56px rgba(21, 56, 69, .25), 0 0 0 2px rgba(255,255,255,.75); }
     .phone-screen { display: block; width: 100%; height: auto; border-radius: 27px; background: #f8fafc; }
     .phone-camera { position: absolute; z-index: 1; top: 14px; left: 50%; width: 58px; height: 14px; transform: translateX(-50%); border-radius: 999px; background: #111a20; }
@@ -99,8 +98,6 @@
     .browser-stage { background: #eef2f7; }
     .browser-window { width: min(96%, 460px); overflow: hidden; border: 1px solid #c7d1db; border-radius: 12px; background: #fff; box-shadow: 0 16px 34px rgba(31, 46, 66, .16); }
     .browser-screen { display: block; width: 100%; height: auto; }
-    .project-feature .project-content { align-self: center; padding: clamp(26px, 4vw, 48px); }
-    .project-feature .project-content p { min-height: 0; }
     .walkthrough { margin-top: 14px; }
     .walkthrough summary { width: fit-content; color: var(--accent); cursor: pointer; font-size: .92rem; font-weight: 700; }
     .walkthrough[open] video { margin-top: 12px; }
@@ -120,8 +117,6 @@
       .portrait-frame { width: min(78%, 340px); justify-self: start; }
       .about-grid, .timeline, .education-grid { grid-template-columns: 1fr; }
       .projects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .project-feature { grid-template-columns: minmax(0, 1fr) minmax(260px, .9fr); }
-      .milklog-stage { min-height: 500px; }
       .project-content p { min-height: 0; }
       .section { padding: 50px 0; }
     }
@@ -131,8 +126,6 @@
       .nav-links { gap: 8px 16px; }
       .nav-links a { font-size: .85rem; }
       .projects { grid-template-columns: 1fr; }
-      .project-feature { grid-column: auto; display: block; }
-      .milklog-stage { min-height: 510px; }
       .phone-device { width: min(58%, 220px); }
       .project { padding: 0; }
       .project-image { aspect-ratio: 16 / 9; }
@@ -254,8 +247,8 @@
               <details class="walkthrough"><summary>Watch walkthrough</summary><video class="project-video" controls playsinline preload="none" poster="images/poster-arrowquill.webp" aria-label="ArrowQuill project walkthrough"><source src="images/ArrowQuill_Widescreen_Promo.mp4" type="video/mp4">Your browser cannot play this video.</video></details>
             </div>
           </article>
-          <article class="card project project-feature">
-            <div class="milklog-stage" aria-label="MilkLog running on a smartphone">
+          <article class="card project">
+            <div class="app-stage milklog-stage" aria-label="MilkLog running on a smartphone">
               <div class="phone-device"><span class="phone-camera" aria-hidden="true"></span><img class="phone-screen" src="images/milklog-home-screen.webp" width="420" height="970" alt="MilkLog home screen with the daily summary and milk calendar" loading="lazy" decoding="async"></div>
             </div>
             <div class="project-content">
