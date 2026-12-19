@@ -53,8 +53,8 @@
     .button:hover { background: var(--accent-dark); color: #fff; }
     .button.secondary { background: transparent; color: var(--ink); border-color: var(--line); }
     .button.secondary:hover { border-color: var(--accent); color: var(--accent); }
-    .portrait-frame { width: min(100%, 340px); justify-self: end; padding: 12px; border: 1px solid var(--line); border-radius: 24px; background: var(--surface); box-shadow: 0 18px 50px rgba(23,32,43,.08); }
-    .portrait { width: 100%; aspect-ratio: 4 / 5; border-radius: 16px; object-fit: cover; object-position: center 28%; background: #e9edf2; }
+    .portrait-frame { width: min(100%, 340px); justify-self: end; overflow: hidden; border: 1px solid var(--line); border-radius: 24px; background: var(--surface); box-shadow: 0 18px 50px rgba(23,32,43,.08); }
+    .portrait { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center; background: #e9edf2; }
     .section { padding: 66px 0; border-top: 1px solid var(--line); }
     .section-heading { max-width: 720px; margin-bottom: 30px; }
     .section-heading h2 { margin-bottom: 8px; font-size: clamp(1.9rem, 4vw, 2.65rem); line-height: 1.15; letter-spacing: -.045em; }
@@ -75,13 +75,16 @@
     .project { overflow: hidden; padding: 0; }
     .project-image { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; background: #e9edf2; border-bottom: 1px solid var(--line); }
     .project-image.contain { object-fit: contain; padding: 10px; background: #111827; }
-    .project-video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #111827; border-bottom: 1px solid var(--line); }
+    .project-video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #111827; border-radius: 12px; }
     .project-content { padding: 20px; }
     .project-title { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
     .project-title h3 { margin: 0; }
     .project-icon { width: 44px; height: 44px; flex: none; padding: 3px; border-radius: 12px; object-fit: contain; background: #eaf1ff; }
-    .project-content p { min-height: 5.1em; margin-bottom: 12px; color: var(--muted); }
+    .project-content p { min-height: 4.8em; margin-bottom: 12px; color: var(--muted); }
     .project-links { display: flex; flex-wrap: wrap; gap: 14px; font-size: .91rem; font-weight: 700; }
+    .walkthrough { margin-top: 14px; }
+    .walkthrough summary { width: fit-content; color: var(--accent); cursor: pointer; font-size: .92rem; font-weight: 700; }
+    .walkthrough[open] video { margin-top: 12px; }
     .education-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
     .contact { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; padding: 28px; border-radius: var(--radius); background: #17202b; color: #fff; }
     .contact h2 { margin-bottom: 6px; font-size: clamp(1.7rem, 4vw, 2.3rem); letter-spacing: -.04em; }
@@ -95,7 +98,7 @@
     @media (max-width: 760px) {
       .hero { padding: 54px 0; }
       .hero-grid { grid-template-columns: 1fr; gap: 30px; }
-      .portrait-frame { width: min(72%, 300px); justify-self: start; }
+      .portrait-frame { width: min(78%, 340px); justify-self: start; }
       .about-grid, .timeline, .education-grid { grid-template-columns: 1fr; }
       .projects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .project-content p { min-height: 0; }
@@ -110,7 +113,7 @@
       .project { padding: 0; }
       .project-image { aspect-ratio: 16 / 9; }
       .project-image.contain { aspect-ratio: 16 / 9; }
-      .panel, .card, .project-content { padding: 18px; }
+      .panel, .card:not(.project), .project-content { padding: 18px; }
       .contact { padding: 22px; }
       .contact .button { width: 100%; }
     }
@@ -143,7 +146,7 @@
           </div>
         </div>
         <div class="portrait-frame">
-          <img class="portrait" src="images/profile-anurag.webp" width="800" height="1000" alt="Portrait of Anurag Dixit" fetchpriority="high">
+            <img class="portrait" src="images/profile-redshirt.webp" width="800" height="1000" alt="Anurag Dixit in a red shirt" fetchpriority="high">
         </div>
       </div>
     </section>
@@ -211,18 +214,20 @@
         </div>
         <div class="projects">
           <article class="card project">
-            <video class="project-video" controls playsinline preload="none" poster="images/poster-cipet.webp" aria-label="CIPET GYAN website walkthrough"><source src="images/CIPET_GYAN_Smooth_Motion.mp4" type="video/mp4">Your browser cannot play this video.</video>
+            <img class="project-image" src="images/poster-cipet.webp" width="1200" height="675" alt="CIPET GYAN website preview" loading="lazy" decoding="async">
             <div class="project-content">
               <div class="project-title"><h3>CIPET GYAN</h3></div>
               <p>A learning platform for CIPET students with study resources, video learning, mock tests, and career support.</p>
               <div class="project-links"><a href="https://cipetgyan.me/">Live website</a><a href="https://github.com/abhidixitt/CIPET-GYAN-WEBSITE">Source code</a></div>
+              <details class="walkthrough"><summary>Watch walkthrough</summary><video class="project-video" controls playsinline preload="none" poster="images/poster-cipet.webp" aria-label="CIPET GYAN website walkthrough"><source src="images/CIPET_GYAN_Smooth_Motion.mp4" type="video/mp4">Your browser cannot play this video.</video></details>
             </div>
           </article>
           <article class="card project">
-            <video class="project-video" controls playsinline preload="none" poster="images/poster-arrowquill.webp" aria-label="ArrowQuill project walkthrough"><source src="images/ArrowQuill_Widescreen_Promo.mp4" type="video/mp4">Your browser cannot play this video.</video>
+            <img class="project-image" src="images/poster-arrowquill.webp" width="1200" height="675" alt="ArrowQuill puzzle journal preview" loading="lazy" decoding="async">
             <div class="project-content">
               <div class="project-title"><h3>ArrowQuill</h3></div>
               <p>An arrow-based puzzle journal with a guided path-clearing journey and themed worlds.</p>
+              <details class="walkthrough"><summary>Watch walkthrough</summary><video class="project-video" controls playsinline preload="none" poster="images/poster-arrowquill.webp" aria-label="ArrowQuill project walkthrough"><source src="images/ArrowQuill_Widescreen_Promo.mp4" type="video/mp4">Your browser cannot play this video.</video></details>
             </div>
           </article>
           <article class="card project">
@@ -234,27 +239,30 @@
             </div>
           </article>
           <article class="card project">
-            <video class="project-video" controls playsinline preload="none" poster="images/poster-repx.webp" aria-label="REP X app walkthrough"><source src="images/REPX_Widescreen_Promo.mp4" type="video/mp4">Your browser cannot play this video.</video>
+            <img class="project-image" src="images/poster-repx.webp" width="1200" height="675" alt="REP X fitness app preview" loading="lazy" decoding="async">
             <div class="project-content">
               <div class="project-title"><h3>REP X</h3></div>
               <p>An offline workout companion with weekly guidance, a 71-exercise catalogue, and muscle group details.</p>
               <div class="project-links"><a href="https://github.com/abhidixitt/Rep-X">Source code</a></div>
+              <details class="walkthrough"><summary>Watch walkthrough</summary><video class="project-video" controls playsinline preload="none" poster="images/poster-repx.webp" aria-label="REP X app walkthrough"><source src="images/REPX_Widescreen_Promo.mp4" type="video/mp4">Your browser cannot play this video.</video></details>
             </div>
           </article>
           <article class="card project">
-            <video class="project-video" controls playsinline preload="none" poster="images/poster-intpatient.webp" aria-label="INT PATEINT app walkthrough"><source src="images/INT_PATEINT_Creative_Promo_V2.mp4" type="video/mp4">Your browser cannot play this video.</video>
+            <img class="project-image" src="images/poster-intpatient.webp" width="1200" height="675" alt="INT PATEINT app preview" loading="lazy" decoding="async">
             <div class="project-content">
               <div class="project-title"><img class="project-icon" src="images/work-intpatient.png" width="44" height="44" alt=""><h3>INT PATEINT · Marengo edition</h3></div>
               <p>An offline Android tool for preparing and organizing hospital treatment estimate PDFs.</p>
               <div class="project-links"><a href="https://github.com/abhidixitt/Int-patient">Source code</a></div>
+              <details class="walkthrough"><summary>Watch walkthrough</summary><video class="project-video" controls playsinline preload="none" poster="images/poster-intpatient.webp" aria-label="INT PATEINT app walkthrough"><source src="images/INT_PATEINT_Creative_Promo_V2.mp4" type="video/mp4">Your browser cannot play this video.</video></details>
             </div>
           </article>
           <article class="card project">
-            <video class="project-video" controls playsinline preload="none" poster="images/poster-mapcam.webp" aria-label="MapCam Studio app walkthrough"><source src="images/MapCamStudio_Widescreen_Promo.mp4" type="video/mp4">Your browser cannot play this video.</video>
+            <img class="project-image" src="images/poster-mapcam.webp" width="1200" height="675" alt="MapCam Studio app preview" loading="lazy" decoding="async">
             <div class="project-content">
               <div class="project-title"><img class="project-icon" src="images/preview-mapcam.webp" width="44" height="44" alt=""><h3>MapCam Studio</h3></div>
               <p>A photo utility for adding an editable date, time, and map-style stamp before sharing.</p>
               <div class="project-links"><a href="https://github.com/abhidixitt/MapCam-studio">Source code</a></div>
+              <details class="walkthrough"><summary>Watch walkthrough</summary><video class="project-video" controls playsinline preload="none" poster="images/poster-mapcam.webp" aria-label="MapCam Studio app walkthrough"><source src="images/MapCamStudio_Widescreen_Promo.mp4" type="video/mp4">Your browser cannot play this video.</video></details>
             </div>
           </article>
         </div>
