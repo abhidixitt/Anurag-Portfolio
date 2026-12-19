@@ -1,558 +1,294 @@
-<!DOCTYPE html>
+﻿<!doctype html>
 <html lang="en">
-  <head>
-    <title>Anurag Dixit Portfolio</title>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <meta name="description" content="Portfolio of Anurag Dixit, an ERP and web professional building practical web and mobile applications.">
-    <meta name="theme-color" content="#000000">
-    
-    <link href="https://fonts.googleapis.com/css?family=Poppins:100,200,300,400,500,600,700,800,900" rel="stylesheet">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Anurag Dixit works in ERP operations and builds practical web and mobile applications.">
+  <meta name="theme-color" content="#f7f8fa">
+  <title>Anurag Dixit | ERP Operations &amp; App Development</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17202b;
+      --muted: #596575;
+      --paper: #f7f8fa;
+      --surface: #fff;
+      --line: #e2e6eb;
+      --accent: #135fe8;
+      --accent-dark: #104fc2;
+      --soft: #eaf1ff;
+      --radius: 18px;
+      --content: 1100px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: auto; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 16px/1.65 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-underline-offset: 3px; }
+    a:hover { color: var(--accent-dark); }
+    a:focus-visible { outline: 3px solid #8bb3ff; outline-offset: 3px; border-radius: 4px; }
+    img { display: block; max-width: 100%; }
+    .wrap { width: min(var(--content), calc(100% - 40px)); margin-inline: auto; }
+    .topbar { border-bottom: 1px solid var(--line); background: rgba(255,255,255,.92); }
+    .nav { min-height: 70px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { color: var(--ink); text-decoration: none; font-size: 1.05rem; font-weight: 750; letter-spacing: -.03em; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 22px; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: .92rem; font-weight: 600; }
+    .nav-links a:hover { color: var(--accent); }
+    main { overflow: hidden; }
+    .hero { padding: 80px 0 72px; }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(250px, .65fr); align-items: start; gap: 64px; }
+    .eyebrow { margin: 0 0 16px; color: var(--accent); font-size: .78rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { max-width: 760px; margin-bottom: 20px; font-size: clamp(2.7rem, 6vw, 4.4rem); line-height: 1.02; letter-spacing: -.065em; }
+    .lead { max-width: 660px; margin-bottom: 26px; color: var(--muted); font-size: 1.12rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .button { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 10px 18px; border: 1px solid var(--accent); border-radius: 10px; background: var(--accent); color: #fff; text-decoration: none; font-weight: 700; }
+    .button:hover { background: var(--accent-dark); color: #fff; }
+    .button.secondary { background: transparent; color: var(--ink); border-color: var(--line); }
+    .button.secondary:hover { border-color: var(--accent); color: var(--accent); }
+    .portrait-frame { width: min(100%, 340px); justify-self: end; padding: 12px; border: 1px solid var(--line); border-radius: 24px; background: var(--surface); box-shadow: 0 18px 50px rgba(23,32,43,.08); }
+    .portrait { width: 100%; aspect-ratio: 4 / 5; border-radius: 16px; object-fit: cover; object-position: center 28%; background: #e9edf2; }
+    .section { padding: 66px 0; border-top: 1px solid var(--line); }
+    .section-heading { max-width: 720px; margin-bottom: 30px; }
+    .section-heading h2 { margin-bottom: 8px; font-size: clamp(1.9rem, 4vw, 2.65rem); line-height: 1.15; letter-spacing: -.045em; }
+    .section-heading p { margin-bottom: 0; color: var(--muted); }
+    .about-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 22px; }
+    .panel, .card { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+    .panel { padding: 26px; }
+    .panel p:last-child { margin-bottom: 0; }
+    .panel h3, .card h3 { margin-bottom: 8px; font-size: 1.15rem; letter-spacing: -.02em; }
+    .muted { color: var(--muted); }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 0; padding: 0; list-style: none; }
+    .tags li { padding: 5px 10px; border-radius: 999px; background: var(--soft); color: #23477e; font-size: .82rem; font-weight: 650; }
+    .timeline { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .card { padding: 22px; }
+    .card .meta { margin-bottom: 8px; color: var(--accent); font-size: .82rem; font-weight: 750; }
+    .card p { margin-bottom: 0; color: var(--muted); }
+    .projects { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .project { overflow: hidden; padding: 0; }
+    .project-image { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; background: #e9edf2; border-bottom: 1px solid var(--line); }
+    .project-image.contain { object-fit: contain; padding: 10px; background: #111827; }
+    .project-content { padding: 20px; }
+    .project-content p { min-height: 5.1em; margin-bottom: 12px; color: var(--muted); }
+    .project-links { display: flex; flex-wrap: wrap; gap: 14px; font-size: .91rem; font-weight: 700; }
+    .education-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .contact { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; padding: 28px; border-radius: var(--radius); background: #17202b; color: #fff; }
+    .contact h2 { margin-bottom: 6px; font-size: clamp(1.7rem, 4vw, 2.3rem); letter-spacing: -.04em; }
+    .contact p { margin-bottom: 0; color: #c7d0dc; }
+    .contact .button { flex: 0 0 auto; border-color: #fff; background: #fff; color: #17202b; }
+    .contact .button:hover { background: #eaf1ff; border-color: #eaf1ff; }
+    .contact-links { display: flex; flex-wrap: wrap; gap: 14px 22px; margin-top: 18px; }
+    .contact-links a { color: #fff; }
+    footer { padding: 24px 0; color: var(--muted); font-size: .88rem; }
+    footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
+    @media (max-width: 760px) {
+      .hero { padding: 54px 0; }
+      .hero-grid { grid-template-columns: 1fr; gap: 30px; }
+      .portrait-frame { width: min(72%, 300px); justify-self: start; }
+      .about-grid, .timeline, .education-grid { grid-template-columns: 1fr; }
+      .projects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .project-content p { min-height: 0; }
+      .section { padding: 50px 0; }
+    }
+    @media (max-width: 520px) {
+      .wrap { width: min(var(--content), calc(100% - 28px)); }
+      .nav { align-items: flex-start; flex-direction: column; padding: 14px 0; gap: 8px; }
+      .nav-links { gap: 8px 16px; }
+      .nav-links a { font-size: .85rem; }
+      .projects { grid-template-columns: 1fr; }
+      .project-image { aspect-ratio: 16 / 9; }
+      .project-image.contain { aspect-ratio: 16 / 9; }
+      .panel, .card, .project-content { padding: 18px; }
+      .contact { padding: 22px; }
+      .contact .button { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav wrap" aria-label="Main navigation">
+      <a class="brand" href="#top">Anurag Dixit</a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
 
-    <link rel="stylesheet" href="css/open-iconic-bootstrap.min.css">
-    <link rel="stylesheet" href="css/animate.css">
-    
-    <link rel="stylesheet" href="css/owl.carousel.min.css">
-    <link rel="stylesheet" href="css/owl.theme.default.min.css">
-    <link rel="stylesheet" href="css/magnific-popup.css">
-
-    <link rel="stylesheet" href="css/aos.css">
-
-    <link rel="stylesheet" href="css/ionicons.min.css">
-    
-    <link rel="stylesheet" href="css/flaticon.css">
-    <link rel="stylesheet" href="css/icomoon.css">
-    <link rel="stylesheet" href="css/style.css">
-
-
-
-<style>
-
-/*======================================
-//--//-->   ABOUT
-======================================*/
-
-.about-mf .box-shadow-full {
-  padding-top: 4rem;
-  padding-bottom: 4rem;
-}
-
-.about-mf .about-img {
-  margin-bottom: 2rem;
-}
-
-.about-mf .about-img img {
-  margin-left: 10px;
-}
-
-
-.skill-mf .progress {
-  /* background-color: #cde1f8; */
-  margin: .5rem 0 1.2rem 0;
-  border-radius: 0;
-  height: .7rem;
-}
-
-.skill-mf .progress .progress-bar {
-  height: .7rem;
-  background-color: #ffbd39;
-}
-
-
-/* Animation styles */
-#typing-animation {
-  position: relative;
-  font-size: 30px;
-  font-weight: bold;
-  color: rgb(255, 255, 255);
-  overflow: hidden;
-  white-space: nowrap;
-  animation: typing 3s steps(20, end) infinite;
-}
-
-#typing-animation:before {
-  content: "";
-  /* position: absolute; */
-  top: 0;
-  left: 0;
-  width: 0;
-  height: 100%;
-  background-color: #ccc;
-  animation: typing-cursor 0.5s ease-in-out infinite;
-}
-
-@keyframes typing {
-  from {
-    width: 0;
-  }
-  to {
-    width: 100%;
-  }
-}
-
-@keyframes typing-cursor {
-  from {
-    width: 5px;
-  }
-  to {
-    width: 0;
-  }
-}
-
-
-/* project image zoom effect */
-
-.zoom-effect {
-  overflow: hidden;
-  transition: transform 0.3s ease-out;
-}
-
-.zoom-effect:hover {
-  transform: scale(1.1);
-}
-
-
-</style>
-
-
-  </head>
-  <body data-spy="scroll" data-target=".site-navbar-target" data-offset="300">
-	  
-	  
-    <nav class="navbar navbar-expand-lg navbar-dark ftco_navbar ftco-navbar-light site-navbar-target" id="ftco-navbar">
-	    <div class="container">
-	      <a class="navbar-brand" href="index.html">Anurag Dixit</a>
-	      <button class="navbar-toggler js-fh5co-nav-toggle fh5co-nav-toggle" type="button" data-toggle="collapse" data-target="#ftco-nav" aria-controls="ftco-nav" aria-expanded="false" aria-label="Toggle navigation">
-	        <span class="oi oi-menu"></span> Menu
-	      </button>
-
-	      <div class="collapse navbar-collapse" id="ftco-nav">
-	        <ul class="navbar-nav nav ml-auto">
-	          <li class="nav-item"><a href="#home-section" class="nav-link"><span>Home</span></a></li>
-	          <li class="nav-item"><a href="#about-section" class="nav-link"><span>About</span></a></li>
-	          <li class="nav-item"><a href="#resume-section" class="nav-link"><span>Resume</span></a></li>
-	          <li class="nav-item"><a href="#project-section" class="nav-link"><span>Projects</span></a></li>
-	          <li class="nav-item"><a href="#contact-section" class="nav-link"><span>Contact</span></a></li>
-	        </ul>
-	      </div>
-	    </div>
-	  </nav>
-	  <section id="home-section" class="hero">
-		  <div class="home-slider  owl-carousel">
-	       <div class="slider-item ">
-	      	<div class="overlay"></div>
-	         <div class="container">
-	          <div class="row d-md-flex no-gutters slider-text align-items-end justify-content-end" data-scrollax-parent="true">
-	          	<div class="one-third js-fullheight order-md-last img" style="background-image:url(images/file.png);">
-	          	 <div class="overlay"></div>
-	          	</div>
-		          <div class="one-forth d-flex  align-items-center ftco-animate" data-scrollax=" properties: { translateY: '70%' }">
-		          	<div class="text">
-		          		<span class="subheading">Hello!</span>
-							<h1 class="mb-4 mt-3">I'm <span>Anurag Dixit</span></h1>
-
-						<!-- Element to contain animated typing -->
-						<span id="typing-animation"></span>
-
-						<script>
-
-						// Initialize the typing animation
-						const typingAnimationElement = document.getElementById('typing-animation');
-
-						// Create an array of typing text
-						const typingTexts = [
-						'ERP Coordinator  ',
-						'Web Developer  ',
-						'Mobile App Builder  '
-						];
-
-						// Create a function to display the typing animation for a given text
-						function playTypingAnimation(text) {
-						// Loop through each character and add it to the element
-						for (let i = 0; i < text.length; i++) {
-							setTimeout(() => {
-							typingAnimationElement.textContent += text[i];
-							}, i * 200); // Increase the delay to slow down the typing animation
-						}
-
-						// Once the animation is complete, reset the text and start over
-						setTimeout(() => {
-							typingAnimationElement.textContent = '';
-							playTypingAnimation(typingTexts[(typingTexts.indexOf(text) + 1) % typingTexts.length]);
-						}, text.length * 200);
-						}
-
-						// Start the typing animation loop
-						playTypingAnimation(typingTexts[0]);
-
-						</script>
-
-						<br>
-						<br>
-						<p><a href="#project-section" class="btn btn-primary py-3 px-4">Explore my work</a>
-							<a href="https://github.com/abhidixitt" class="btn btn-white btn-outline-white py-3 px-4">GitHub</a></p>
-		            </div> 
-		          </div>
-	        	</div>
-	        </div>
-	      </div>
-		</div>
-    </section>
-
-
-
-    <section class="ftco-about img ftco-section ftco-no-pb" id="about-section">
-							<div class="container">
-			<div class="row">
-				<div class="row d-flex align-items-stretch">
-				<!-- <div class="row d-flex"> -->
-					<div class="col-md-6 col-lg-5 d-flex">
-						<div class="img-about img d-flex align-items-stretch">
-							<div class="overlay">
-								<div class="row">
-									<div class="col-sm-6 col-md-5">
-									  <div class="about-img">
-										<img src="images/image-2.jpg" class="img-fluid rounded b-shadow-a" alt="">
-									  </div>
-									</div>
-									<!-- Details next to profile image -->
-									<div class="col-sm-6 col-md-7">
-									  <div class="about-info">
-										<p><span class="title-s">Name: </span> <span>Anurag Dixit</span></p>
-											<p><span class="title-s">Job Role: </span> <span>ERP Coordinator</span></p>
-											<p><span class="title-s">Focus: </span> <span>ERP operations &amp; web development</span></p>
-							<p><span class="title-s">Location: </span> <span>India</span></p>
-									  </div>
-									</div>
-								  </div>
-
-								<div class="skill-mf">
-									<p class="title-s">Tools &amp; technologies</p>
-									<p>HTML · CSS · JavaScript · React · Flutter · Dart · Firebase · Git · REST APIs · Postman · Python · SQLite</p>
-								</div>
-							</div>
-						</div>
-					</div>
-					
-					<div class="col-md-6 col-lg-7 pl-lg-5 pb-5">
-						<div class="row justify-content-start pb-3">
-							<div class="col-md-12 heading-section ftco-animate">
-								
-								<h1 class="big">About</h1>
-								<h2 class="mb-4">About Me</h2>
-								
-								<p>Computer Science graduate working across ERP operations, healthcare information systems, and web development. Alongside my professional work, I build practical web and mobile applications—from offline-first Flutter tools to student learning platforms—and enjoy taking ideas through design, implementation, and release.</p>
-								<ul class="about-info mt-4 px-md-0 px-2">
-									<li class="d-flex"><span>Profile:</span> <span>ERP operations, healthcare information &amp; software projects</span></li>
-									<li class="d-flex"><span>Education:</span> <span>Bachelor of Engineering, J.S. University</span></li>
-									<li class="d-flex"><span>Language:</span> <span>English, Hindi</span></li>
-								<li class="d-flex"><span>Location:</span> <span>India</span></li>
-									
-								</ul>
-							</div>
-						</div>
-
-
-						<div class="counter-wrap ftco-animate d-flex mt-md-3">
-							<div class="text">
-								<p class="mb-4">
-										<span class="number" data-number="5">0</span> <span>+</span>
-										<span>&nbsp; Featured projects</span>
-								</p>
-								<p><a href="https://www.linkedin.com/in/anurag-dixitt" class="btn btn-primary py-3 px-3">LinkedIn</a></p>
-							</div>
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
-    </section>
-
-
-
-	
-    <section class="ftco-section ftco-no-pb" id="resume-section">
-    	<div class="container">
-    		<div class="row justify-content-center pb-5">
-          <div class="col-md-10 heading-section text-center ftco-animate">
-          	<h1 class="big big-2">Resume</h1>
-            <h2 class="mb-4">Resume</h2>
-            <p>Work experience across ERP operations, healthcare information systems, and web development, with hands-on experience building mobile and web applications.</p>
+  <main id="top">
+    <section class="hero wrap" aria-labelledby="intro-title">
+      <div class="hero-grid">
+        <div>
+          <p class="eyebrow">ERP operations · Web &amp; mobile apps</p>
+          <h1 id="intro-title">I build useful digital tools and support the systems behind them.</h1>
+          <p class="lead">I’m Anurag Dixit, a Computer Science graduate and ERP Coordinator at Edunext Technologies. Outside my day-to-day role, I build practical web and mobile apps for learning, work, and everyday life.</p>
+          <div class="actions">
+            <a class="button" href="#projects">Explore projects</a>
+            <a class="button secondary" href="#contact">Get in touch</a>
           </div>
         </div>
-
-		<div class="row">
-			<h1 class="big-4">Experience</h1>
-			<div class="underline"></div>
-		</div>
-		<br>
-		
-		<div class="row">
-				<div class="col-md-6">
-					<div class="resume-wrap ftco-animate">
-						<span class="date">Current</span>
-						<h2>ERP Coordinator</h2>
-						<span class="position">Edunext Technologies Pvt. Ltd.</span>
-						<p class="mt-4">Supporting ERP operations and information systems for education technology.</p>
-					</div>
-
-				</div>
-
-				<div class="col-md-6">
-					<div class="resume-wrap ftco-animate">
-						<span class="date">Previous experience</span>
-						<h2>Junior Executive</h2>
-						<span class="position">Metro Heart Institute with Multispeciality</span>
-						<p class="mt-4">Worked with healthcare information and system maintenance, including technical support and cybersecurity measures.</p>
-					</div>
-
-				</div>
-				<div class="col-md-6">
-					<div class="resume-wrap ftco-animate">
-						<span class="date">April 2024 - June 2024</span>
-						<h2>Web Development Intern</h2>
-						<span class="position">Hunar Intern</span>
-						<p class="mt-4">Built a BMI calculator, a Netflix inspired interface, and a course selling website using HTML, CSS, and JavaScript.</p>
-					</div>
-
-				</div>
-				<div class="col-md-6">
-					<div class="resume-wrap ftco-animate">
-						<span class="date">July 2023 - January 2024</span>
-						<h2>Flutter Developer Intern</h2>
-						<span class="position">Provisioning Tech</span>
-						<p class="mt-4">Worked on mobile app interfaces, API integration, Firebase authentication, and local preferences.</p>
-					</div>
-
-				</div>
-
-			</div>
-
-		<br>
-		<br>
-
-		<div class="row">
-			<h1 class="big-4">Education</h1>
-			<div class="underline"></div>
-		</div>
-		<br>
-		
-			<div class="row">
-    			<div class="col-md-6">
-    				<div class="resume-wrap ftco-animate">
-						<span class="date">2021-2025</span>
-    					<h2>Bachelor of Engineering</h2>
-    					<span class="position">J.S. University Shikohabad Firozabad</span>
-						<p class="mt-4">CGPA: 7.62 / 10</p>
-    				</div>
-    			</div>
-
-    			<div class="col-md-6">
-    				<div class="resume-wrap ftco-animate">
-    					<span class="date">2019-2020</span>
-    					<h2>Intermediate</h2>
-    					<span class="position">R.S. Inter College</span>
-    					<p class="mt-4">Grade: First class distinction.</p>
-    				</div>
-				</div>
-    		</div>
-
-    		<div class="row justify-content-center mt-5">
-    			<div class="col-md-6 text-center ftco-animate">
-								<p><a href="https://www.linkedin.com/in/anurag-dixitt" class="btn btn-primary py-4 px-5">View LinkedIn Profile</a></p>
-    			</div>
-    		</div>
-    	</div>
-    </section>
-
-   
-
-    <section class="ftco-section" id="project-section">
-      <div class="container">
-        <div class="row justify-content-center mb-5 pb-5">
-          <div class="col-md-7 heading-section text-center ftco-animate">
-            <h1 class="big big-2">Projects</h1>
-            <h2 class="mb-4">Selected Work</h2>
-            <p>A selection of web and mobile projects built for everyday workflows, learning, and productivity.</p>
-          </div>
-        </div>
-        <div class="row d-flex">
-          <div class="col-md-4 d-flex ftco-animate">
-            <div class="blog-entry">
-              <a href="https://cipetgyan.me/" class="block-20 zoom-effect" style="background-image: url('images/work-cipetgyan.jpg');" aria-label="Open CIPET GYAN live website"></a>
-              <div class="text mt-3 d-block">
-                <h3 class="heading"><a href="https://cipetgyan.me/">CIPET GYAN</a></h3>
-                <p>A learning platform for CIPET students with study resources, video learning, mock tests, and career support.</p>
-                <p><a href="https://github.com/abhidixitt/CIPET-GYAN-WEBSITE">Source code</a></p>
-              </div>
-            </div>
-          </div>
-          <div class="col-md-4 d-flex ftco-animate">
-            <div class="blog-entry">
-              <a href="https://github.com/abhidixitt/Milk-log" class="block-20 zoom-effect" style="background-image: url('images/work-milklog.png');" aria-label="Open MilkLog source code"></a>
-              <div class="text mt-3 d-block">
-                <h3 class="heading"><a href="https://github.com/abhidixitt/Milk-log">MilkLog</a></h3>
-                <p>An offline Flutter milk diary for tracking daily quantities, monthly bills, payments, and backups.</p>
-                <p><a href="https://github.com/abhidixitt/Milk-log">Source code</a></p>
-              </div>
-            </div>
-          </div>
-          <div class="col-md-4 d-flex ftco-animate">
-            <div class="blog-entry">
-              <a href="https://github.com/abhidixitt/Rep-X" class="block-20 zoom-effect" style="background-image: url('images/work-repx.png');" aria-label="Open REP X source code"></a>
-              <div class="text mt-3 d-block">
-                <h3 class="heading"><a href="https://github.com/abhidixitt/Rep-X">REP X</a></h3>
-                <p>An offline workout companion with weekly guidance, a 71-exercise catalogue, and muscle group details.</p>
-                <p><a href="https://github.com/abhidixitt/Rep-X">Source code</a></p>
-              </div>
-            </div>
-          </div>
-          <div class="col-md-4 d-flex ftco-animate">
-            <div class="blog-entry">
-              <a href="https://github.com/abhidixitt/Int-patient" class="block-20 zoom-effect" style="background-image: url('images/work-intpatient.png');" aria-label="Open INT PATEINT source code"></a>
-              <div class="text mt-3 d-block">
-                <h3 class="heading"><a href="https://github.com/abhidixitt/Int-patient">INT PATEINT</a></h3>
-                <p>An offline Android tool for preparing and organizing hospital treatment estimate PDFs.</p>
-                <p><a href="https://github.com/abhidixitt/Int-patient">Source code</a></p>
-              </div>
-            </div>
-          </div>
-          <div class="col-md-4 d-flex ftco-animate">
-            <div class="blog-entry">
-              <a href="https://github.com/abhidixitt/MapCam-studio" class="block-20 zoom-effect" style="background-image: url('images/work-mapcam.jpg');" aria-label="Open MapCam Studio source code"></a>
-              <div class="text mt-3 d-block">
-                <h3 class="heading"><a href="https://github.com/abhidixitt/MapCam-studio">MapCam Studio</a></h3>
-                <p>A photo utility for adding an editable date, time, and map style stamp before sharing.</p>
-                <p><a href="https://github.com/abhidixitt/MapCam-studio">Source code</a></p>
-              </div>
-            </div>
-          </div>
+        <div class="portrait-frame">
+          <img class="portrait" src="images/file.png" width="1000" height="1250" alt="Portrait of Anurag Dixit" fetchpriority="high">
         </div>
       </div>
     </section>
 
-	<section class="ftco-section ftco-no-pt ftco-no-pb" id="github-section">
-	  <div class="ftco-section ftco-hireme img margin-top" style="background-image: url(images/bg_1.jpg)">
-			<div class="container">
-				<div class="row justify-content-center">
-					<div class="col-md-7 ftco-animate text-center">
-						<h2>See more of my work on <span>GitHub</span></h2>
-						<div class="heading"> <h4>Building useful tools for work, learning, and everyday life.</h4>
-						<br>
-						<p><a href="https://github.com/abhidixitt" class="btn btn-primary py-3 px-5">Visit GitHub</a></p>
-						</div>
-					</div>
-				</div>
-			</div>
-		  </div>
-	</section>
-
-
-
-    <section class="ftco-section contact-section ftco-no-pb" id="contact-section">
-      <div class="container">
-      	<div class="row justify-content-center mb-5 pb-3">
-          <div class="col-md-7 heading-section text-center ftco-animate">
-            <h1 class="big big-2">Contact</h1>
-            <h2 class="mb-4">Contact Me</h2>
-            <p>Below are the details to reach out to me!</p>
-          </div>
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow">About</p>
+          <h2 id="about-title">A mix of operations experience and hands-on building.</h2>
+          <p>My work spans ERP operations, healthcare information systems, and software projects.</p>
         </div>
+        <div class="about-grid">
+          <article class="panel">
+            <h3>What I do</h3>
+            <p class="muted">At Edunext Technologies, I work as an ERP Coordinator supporting education technology systems. Earlier, I worked in a healthcare setting on technical support and system maintenance. I also enjoy taking app ideas from a clear problem through to a working interface and release.</p>
+          </article>
+          <article class="panel">
+            <h3>Tools I use</h3>
+            <p class="muted">Web, mobile, data, and development tools from my work and personal projects.</p>
+            <ul class="tags" aria-label="Technical skills">
+              <li>HTML</li><li>CSS</li><li>JavaScript</li><li>React</li><li>Flutter</li><li>Dart</li><li>Firebase</li><li>REST APIs</li><li>Postman</li><li>Git</li><li>Python</li><li>SQLite</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
 
-        <div class="row d-flex contact-info mb-5">
-          <div class="col-md-6 col-lg-3 d-flex ftco-animate">
-          	<div class="align-self-stretch box p-4 text-center">
-          		<div class="icon d-flex align-items-center justify-content-center">
-          			<span class="icon-map-signs"></span>
-          		</div>
-          		<h3 class="mb-4">Address</h3>
-	            <p>India</p>
-	          </div>
+    <section class="section" id="experience" aria-labelledby="experience-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow">Experience</p>
+          <h2 id="experience-title">Work and internships</h2>
+        </div>
+        <div class="timeline">
+          <article class="card">
+            <p class="meta">Current</p>
+            <h3>ERP Coordinator · Edunext Technologies Pvt. Ltd.</h3>
+            <p>Supporting ERP operations and information systems in education technology.</p>
+          </article>
+          <article class="card">
+            <p class="meta">Previous role</p>
+            <h3>Junior Executive · Metro Heart Institute with Multispeciality</h3>
+            <p>Worked with healthcare information and system maintenance, including technical support and cybersecurity measures.</p>
+          </article>
+          <article class="card">
+            <p class="meta">April 2024 - June 2024</p>
+            <h3>Web Development Intern · Hunar Intern</h3>
+            <p>Built a BMI calculator, a Netflix-inspired interface, and a course-selling website using HTML, CSS, and JavaScript.</p>
+          </article>
+          <article class="card">
+            <p class="meta">July 2023 - January 2024</p>
+            <h3>Flutter Developer Intern · Provisioning Tech</h3>
+            <p>Worked on mobile app interfaces, API integration, Firebase authentication, and local preferences.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="projects" aria-labelledby="projects-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow">Selected work</p>
+          <h2 id="projects-title">Projects built to solve real tasks</h2>
+          <p>Each project links to its source. CIPET GYAN also has a live website.</p>
+        </div>
+        <div class="projects">
+          <article class="card project">
+            <img class="project-image" src="images/work-cipetgyan.jpg" width="1200" height="750" alt="Plastic processing equipment in an industrial facility" loading="lazy" decoding="async">
+            <div class="project-content">
+              <h3>CIPET GYAN</h3>
+              <p>A learning platform for CIPET students with study resources, video learning, mock tests, and career support.</p>
+              <div class="project-links"><a href="https://cipetgyan.me/">Live website</a><a href="https://github.com/abhidixitt/CIPET-GYAN-WEBSITE">Source code</a></div>
+            </div>
+          </article>
+          <article class="card project">
+            <img class="project-image contain" src="images/work-milklog.png" width="1080" height="2400" alt="MilkLog monthly diary and bill tracking app" loading="lazy" decoding="async">
+            <div class="project-content">
+              <h3>MilkLog</h3>
+              <p>An offline Flutter milk diary for tracking daily quantities, monthly bills, payments, and backups.</p>
+              <div class="project-links"><a href="https://github.com/abhidixitt/Milk-log">Source code</a></div>
+            </div>
+          </article>
+          <article class="card project">
+            <img class="project-image contain" src="images/work-repx.png" width="1080" height="2400" alt="REP X weekly workout and exercise guide app" loading="lazy" decoding="async">
+            <div class="project-content">
+              <h3>REP X</h3>
+              <p>An offline workout companion with weekly guidance, a 71-exercise catalogue, and muscle group details.</p>
+              <div class="project-links"><a href="https://github.com/abhidixitt/Rep-X">Source code</a></div>
+            </div>
+          </article>
+          <article class="card project">
+            <img class="project-image" src="images/work-intpatient.png" width="512" height="512" alt="INT PATEINT app mark" loading="lazy" decoding="async">
+            <div class="project-content">
+              <h3>INT PATEINT · Marengo edition</h3>
+              <p>An offline Android tool for preparing and organizing hospital treatment estimate PDFs.</p>
+              <div class="project-links"><a href="https://github.com/abhidixitt/Int-patient">Source code</a></div>
+            </div>
+          </article>
+          <article class="card project">
+            <img class="project-image" src="images/work-mapcam.jpg" width="600" height="1200" alt="MapCam Studio photo stamping workflow screens" loading="lazy" decoding="async">
+            <div class="project-content">
+              <h3>MapCam Studio</h3>
+              <p>A photo utility for adding an editable date, time, and map-style stamp before sharing.</p>
+              <div class="project-links"><a href="https://github.com/abhidixitt/MapCam-studio">Source code</a></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="education" aria-labelledby="education-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow">Education</p>
+          <h2 id="education-title">Education and qualifications</h2>
+        </div>
+        <div class="education-grid">
+          <article class="card">
+            <p class="meta">2021 - 2025</p>
+            <h3>Bachelor of Engineering</h3>
+            <p>J.S. University, Shikohabad · CGPA 7.62 / 10</p>
+          </article>
+          <article class="card">
+            <p class="meta">2019 - 2020</p>
+            <h3>Intermediate</h3>
+            <p>R.S. Inter College</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <div class="contact">
+          <div>
+            <p class="eyebrow">Contact</p>
+            <h2 id="contact-title">Let’s talk about useful work.</h2>
+            <p>For opportunities or project conversations, get in touch.</p>
+            <div class="contact-links">
+              <a href="mailto:abhidixit9536@gmail.com">abhidixit9536@gmail.com</a>
+              <a href="tel:+919528839350">+91 95288 39350</a>
+            </div>
           </div>
-          <div class="col-md-6 col-lg-3 d-flex ftco-animate">
-          	<div class="align-self-stretch box p-4 text-center">
-          		<div class="icon d-flex align-items-center justify-content-center">
-          			<span class="icon-phone2"></span>
-          		</div>
-          		<h3 class="mb-4">Contact Number</h3>
-	            <p><a href="tel:+919528839350">+91 95288 39350</a></p>
-	          </div>
-          </div>
-          <div class="col-md-6 col-lg-3 d-flex ftco-animate">
-          	<div class="align-self-stretch box p-4 text-center">
-          		<div class="icon d-flex align-items-center justify-content-center">
-          			<span class="icon-paper-plane"></span>
-          		</div>
-          		<h3 class="mb-4">Email Address</h3>
-	            <p><a href="mailto:abhidixit9536@gmail.com">abhidixit9536@gmail.com</a></p>
-	          </div>
-          </div>
-          <div class="col-md-6 col-lg-3 d-flex ftco-animate">
-          	<div class="align-self-stretch box p-4 text-center">
-          		<div class="icon d-flex align-items-center justify-content-center">
-          			<span class="icon-globe"></span>
-          		</div>
-		            <h3 class="mb-4">LinkedIn</h3>
-	            <p><a href="https://www.linkedin.com/in/anurag-dixitt">View profile</a></p>
-	          </div>
-          </div>
+          <a class="button" href="https://www.linkedin.com/in/anurag-dixitt">LinkedIn profile</a>
+        </div>
+      </div>
+    </section>
+  </main>
 
-		  <div class="container">
-			<br>
-			<br>
-			<!-- <div class="row justify-content-center">
-				<div class="col-md-7 ftco-animate text-center">
-					<h2>Have a<span> Question?  </span> <a href="https://forms.gle/uLaTShUKXraAvHJ77" class="btn btn-primary py-3 px-5">Click Here</a> </h2>
-				</div>
-			</div> -->
-				<br>
-					<ul class="ftco-footer-social list-unstyled d-flex justify-content-center align-items-center mb-0">
-					  <li class="ftco-animate normal-txt">Find me on  </li>
-					  <li class="ftco-animate"><a href="https://www.youtube.com/@flyingsolotech4684" aria-label="YouTube"><span class="icon-youtube"></span></a></li>
-					  <li class="ftco-animate"><a href="https://www.linkedin.com/in/anurag-dixitt" aria-label="LinkedIn"><span class="icon-linkedin"></span></a></li>
-					  <li class="ftco-animate"><a href="https://www.facebook.com/abhi.dixit.96155" aria-label="Facebook"><span class="icon-facebook"></span></a></li>
-				      <li class="ftco-animate"><a href="https://www.instagram.com/isthatabhiiii" aria-label="Instagram"><span class="icon-instagram"></span></a></li>
-					</ul>
-				<br>
-		   </div>
-   </div>
- </section>
-
-
- 
-	
-    <footer class="ftco-footer ftco-section">
-		<div class="container">
-		  <div class="row">
-			<div class="col-md-12 text-center">
-  
-			  <p><!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
-	Copyright &copy;<script>document.write(new Date().getFullYear());</script> Anurag Dixit. All rights reserved.
-	<!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. --></p>
-			</div>
-		  </div>
-		</div>
-	  </footer>
-
-
-  <!-- loader -->
-  <div id="ftco-loader" class="show fullscreen"><svg class="circular" width="48px" height="48px"><circle class="path-bg" cx="24" cy="24" r="22" fill="none" stroke-width="4" stroke="#eeeeee"/><circle class="path" cx="24" cy="24" r="22" fill="none" stroke-width="4" stroke-miterlimit="10" stroke="#F96D00"/></svg></div>
-
-
-  <script src="js/jquery.min.js"></script>
-  <script src="js/jquery-migrate-3.0.1.min.js"></script>
-  <script src="js/popper.min.js"></script>
-  <script src="js/bootstrap.min.js"></script>
-  <script src="js/jquery.easing.1.3.js"></script>
-  <script src="js/jquery.waypoints.min.js"></script>
-  <script src="js/jquery.stellar.min.js"></script>
-  <script src="js/owl.carousel.min.js"></script>
-  <script src="js/jquery.magnific-popup.min.js"></script>
-  <script src="js/aos.js"></script>
-  <script src="js/jquery.animateNumber.min.js"></script>
-  <script src="js/scrollax.min.js"></script>
-  
-  <script src="js/main.js"></script>
-    
-  </body>
+  <footer>
+    <div class="wrap"><span>© Anurag Dixit</span><a href="https://github.com/abhidixitt">GitHub</a></div>
+  </footer>
+</body>
 </html>
