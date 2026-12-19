@@ -87,6 +87,18 @@
     .phone-device { position: relative; width: min(58%, 220px); padding: 8px; border: 1px solid #65757d; border-radius: 36px; background: #111a20; box-shadow: 0 24px 56px rgba(21, 56, 69, .25), 0 0 0 2px rgba(255,255,255,.75); }
     .phone-screen { display: block; width: 100%; height: auto; border-radius: 27px; background: #f8fafc; }
     .phone-camera { position: absolute; z-index: 1; top: 14px; left: 50%; width: 58px; height: 14px; transform: translateX(-50%); border-radius: 999px; background: #111a20; }
+    .app-stage, .browser-stage { display: grid; min-height: 400px; place-items: center; padding: 20px; }
+    .app-stage { background: #f1f5f2; }
+    .app-stage .phone-device { width: min(58%, 158px); padding: 6px; border-radius: 30px; }
+    .app-stage .phone-screen { border-radius: 23px; }
+    .app-stage .phone-camera { top: 11px; width: 48px; height: 12px; }
+    .app-stage.arrow-stage { background: #f6f1e4; }
+    .app-stage.repx-stage { background: #e9f4e2; }
+    .app-stage.patient-stage { background: #eaf2f7; }
+    .app-stage.mapcam-stage { background: #e8f5ed; }
+    .browser-stage { background: #eef2f7; }
+    .browser-window { width: min(96%, 460px); overflow: hidden; border: 1px solid #c7d1db; border-radius: 12px; background: #fff; box-shadow: 0 16px 34px rgba(31, 46, 66, .16); }
+    .browser-screen { display: block; width: 100%; height: auto; }
     .project-feature .project-content { align-self: center; padding: clamp(26px, 4vw, 48px); }
     .project-feature .project-content p { min-height: 0; }
     .walkthrough { margin-top: 14px; }
@@ -226,7 +238,7 @@
         </div>
         <div class="projects">
           <article class="card project">
-            <img class="project-image" src="images/poster-cipet.webp" width="1200" height="675" alt="CIPET GYAN website preview" loading="lazy" decoding="async">
+            <div class="browser-stage" aria-label="CIPET GYAN website shown in a desktop browser"><div class="browser-window"><img class="browser-screen" src="images/cipet-browser-screen.webp" width="1200" height="567" alt="CIPET GYAN website home page in a desktop browser" loading="lazy" decoding="async"></div></div>
             <div class="project-content">
               <div class="project-title"><h3>CIPET GYAN</h3></div>
               <p>A learning platform for CIPET students with study resources, video learning, mock tests, and career support.</p>
@@ -235,7 +247,7 @@
             </div>
           </article>
           <article class="card project">
-            <img class="project-image" src="images/poster-arrowquill.webp" width="1200" height="675" alt="ArrowQuill puzzle journal preview" loading="lazy" decoding="async">
+            <div class="app-stage arrow-stage" aria-label="ArrowQuill running on a smartphone"><div class="phone-device"><span class="phone-camera" aria-hidden="true"></span><img class="phone-screen" src="images/arrowquill-home.webp" width="420" height="947" alt="ArrowQuill home screen on a smartphone" loading="lazy" decoding="async"></div></div>
             <div class="project-content">
               <div class="project-title"><h3>ArrowQuill</h3></div>
               <p>An arrow-based puzzle journal with a guided path-clearing journey and themed worlds.</p>
@@ -254,7 +266,7 @@
             </div>
           </article>
           <article class="card project">
-            <img class="project-image" src="images/poster-repx.webp" width="1200" height="675" alt="REP X fitness app preview" loading="lazy" decoding="async">
+            <div class="app-stage repx-stage" aria-label="REP X running on a smartphone"><div class="phone-device"><span class="phone-camera" aria-hidden="true"></span><img class="phone-screen" src="images/repx-home.webp" width="420" height="959" alt="REP X workout home screen on a smartphone" loading="lazy" decoding="async"></div></div>
             <div class="project-content">
               <div class="project-title"><h3>REP X</h3></div>
               <p>An offline workout companion with weekly guidance, a 71-exercise catalogue, and muscle group details.</p>
@@ -263,7 +275,7 @@
             </div>
           </article>
           <article class="card project">
-            <img class="project-image" src="images/poster-intpatient.webp" width="1200" height="675" alt="INT PATEINT app preview" loading="lazy" decoding="async">
+            <div class="app-stage patient-stage" aria-label="INT PATEINT running on a smartphone"><div class="phone-device"><span class="phone-camera" aria-hidden="true"></span><img class="phone-screen" src="images/intpatient-home.webp" width="420" height="919" alt="INT PATEINT treatment estimate home screen on a smartphone" loading="lazy" decoding="async"></div></div>
             <div class="project-content">
               <div class="project-title"><img class="project-icon" src="images/work-intpatient.png" width="44" height="44" alt=""><h3>INT PATEINT · Marengo edition</h3></div>
               <p>An offline Android tool for preparing and organizing hospital treatment estimate PDFs.</p>
@@ -272,7 +284,7 @@
             </div>
           </article>
           <article class="card project">
-            <img class="project-image" src="images/poster-mapcam.webp" width="1200" height="675" alt="MapCam Studio app preview" loading="lazy" decoding="async">
+            <div class="app-stage mapcam-stage" aria-label="MapCam Studio running on a smartphone"><div class="phone-device"><span class="phone-camera" aria-hidden="true"></span><img class="phone-screen" src="images/mapcam-home.webp" width="420" height="964" alt="MapCam Studio photo preview screen on a smartphone" loading="lazy" decoding="async"></div></div>
             <div class="project-content">
               <div class="project-title"><img class="project-icon" src="images/preview-mapcam.webp" width="44" height="44" alt=""><h3>MapCam Studio</h3></div>
               <p>A photo utility for adding an editable date, time, and map-style stamp before sharing.</p>
