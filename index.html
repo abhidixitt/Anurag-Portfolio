@@ -99,8 +99,8 @@
     .button:hover { background: var(--accent-dark); color: #fff; }
     .button.secondary { background: transparent; color: var(--ink); border-color: var(--line); }
     .button.secondary:hover { border-color: var(--accent); color: var(--accent); }
-    .portrait-frame { width: min(100%, 340px); justify-self: end; overflow: hidden; border: 1px solid var(--line); border-radius: 24px; background: var(--surface); box-shadow: 0 18px 50px rgba(23,32,43,.08); }
-    .portrait { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center; background: #e9edf2; }
+    .portrait-frame { width: min(100%, 300px); justify-self: end; overflow: hidden; border: 1px solid var(--line); border-radius: 24px; background: var(--surface); box-shadow: 0 18px 50px rgba(23,32,43,.08); }
+    .portrait { width: 100%; height: 300px; aspect-ratio: 1 / 1; object-fit: cover; object-position: center 100%; background: #e9edf2; }
     .section { padding: 66px 0; border-top: 1px solid var(--line); }
     .section-heading { max-width: 720px; margin-bottom: 30px; }
     .section-heading h2 { margin-bottom: 8px; font-size: clamp(1.9rem, 4vw, 2.65rem); line-height: 1.15; letter-spacing: -.045em; }
@@ -167,7 +167,7 @@
     @media (max-width: 760px) {
       .hero { padding: 54px 0; }
       .hero-grid { grid-template-columns: 1fr; gap: 30px; }
-      .portrait-frame { width: min(78%, 340px); justify-self: start; }
+      .portrait-frame { width: min(78%, 300px); justify-self: start; }
       .about-grid, .timeline, .education-grid { grid-template-columns: 1fr; }
       .projects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .project-content p { min-height: 0; }
@@ -210,7 +210,7 @@
     <section class="hero wrap" aria-labelledby="intro-title">
       <div class="hero-grid">
         <div>
-          <p class="eyebrow">ERP operations · Web &amp; mobile apps</p>
+          <p class="eyebrow">Software Engineer &#183; ERP operations &#183; Web &amp; mobile apps</p>
           <h1 id="intro-title">I build useful digital tools and support the systems behind them.</h1>
           <p class="lead">I’m Anurag Dixit, a Computer Science graduate and ERP Coordinator at Edunext Technologies. Outside my day-to-day role, I build practical web and mobile apps for learning, work, and everyday life.</p>
           <div class="actions">
@@ -375,10 +375,6 @@
             <p>For opportunities or project conversations, get in touch.</p>
             <div class="contact-links">
               <a href="mailto:contact@anuragdixit.dev">contact@anuragdixit.dev</a>
-              <a href="mailto:support@anuragdixit.dev?subject=App%20support">support@anuragdixit.dev</a>
-              <a href="mailto:admin@anuragdixit.dev">admin@anuragdixit.dev</a>
-              <a href="mailto:abhidixit9536@gmail.com">Alternate email</a>
-              <a href="tel:+919528839350">+91 95288 39350</a>
             </div>
           </div>
           <a class="button" href="https://www.linkedin.com/in/anurag-dixitt">LinkedIn profile</a>
