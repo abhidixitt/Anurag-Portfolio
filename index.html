@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Anurag Dixit works in ERP operations and builds practical web and mobile applications.">
   <meta name="theme-color" content="#f7f8fa">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://anuragdixit.dev/">
   <title>Anurag Dixit | ERP Operations &amp; App Development</title>
   <style>
     :root {
@@ -38,9 +40,16 @@
     .nav { min-height: 70px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
     .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-size: 1.05rem; font-weight: 750; letter-spacing: -.03em; }
     .brand-avatar { width: 34px; height: 34px; flex: none; border: 1px solid var(--line); border-radius: 50%; object-fit: cover; background: #e9edf2; }
-    .nav-links { display: flex; flex-wrap: wrap; gap: 22px; }
+    .nav-links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
     .nav-links a { color: var(--muted); text-decoration: none; font-size: .92rem; font-weight: 600; }
     .nav-links a:hover { color: var(--accent); }
+    .nav-menu { position: relative; }
+    .nav-menu summary { color: var(--muted); cursor: pointer; font-size: .92rem; font-weight: 600; list-style: none; }
+    .nav-menu summary::-webkit-details-marker { display: none; }
+    .nav-menu summary::after { content: "⌄"; margin-left: 5px; color: var(--muted); }
+    .nav-menu[open] .nav-menu-items { position: absolute; z-index: 5; top: calc(100% + 12px); right: 0; display: grid; min-width: 190px; padding: 8px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); box-shadow: 0 12px 28px rgba(23,32,43,.12); }
+    .nav-menu-items a { padding: 8px 10px; border-radius: 7px; white-space: nowrap; }
+    .nav-menu-items a:hover { background: var(--soft); }
     main { overflow: hidden; }
     .hero { padding: 80px 0 72px; }
     .hero-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(250px, .65fr); align-items: start; gap: 64px; }
@@ -109,8 +118,15 @@
     .contact .button:hover { background: #eaf1ff; border-color: #eaf1ff; }
     .contact-links { display: flex; flex-wrap: wrap; gap: 14px 22px; margin-top: 18px; }
     .contact-links a { color: #fff; }
-    footer { padding: 24px 0; color: var(--muted); font-size: .88rem; }
-    footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
+    footer { margin-top: 28px; padding: 38px 0 24px; border-top: 1px solid var(--line); background: var(--surface); color: var(--muted); font-size: .9rem; }
+    .footer-grid { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 30px; }
+    .footer-brand { color: var(--ink); font-size: 1.05rem; font-weight: 750; text-decoration: none; }
+    .footer-copy { margin: 8px 0 0; font-size: .86rem; }
+    .footer-heading { margin: 0 0 10px; color: var(--ink); font-size: .82rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+    .footer-list { display: grid; justify-items: start; gap: 7px; }
+    .footer-list a { color: var(--muted); text-decoration: none; }
+    .footer-list a:hover { color: var(--accent); }
+    .footer-bottom { margin-top: 26px; padding-top: 16px; border-top: 1px solid var(--line); font-size: .82rem; }
     @media (max-width: 760px) {
       .hero { padding: 54px 0; }
       .hero-grid { grid-template-columns: 1fr; gap: 30px; }
@@ -119,12 +135,15 @@
       .projects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .project-content p { min-height: 0; }
       .section { padding: 50px 0; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 22px; }
+      .footer-grid > :first-child { grid-column: 1 / -1; }
     }
     @media (max-width: 520px) {
       .wrap { width: min(var(--content), calc(100% - 28px)); }
       .nav { align-items: flex-start; flex-direction: column; padding: 14px 0; gap: 8px; }
       .nav-links { gap: 8px 16px; }
       .nav-links a { font-size: .85rem; }
+      .nav-menu summary { font-size: .85rem; }
       .projects { grid-template-columns: 1fr; }
       .phone-device { width: min(58%, 220px); }
       .project { padding: 0; }
@@ -147,11 +166,16 @@
         <a href="#education">Education</a>
         <a href="#contact">Contact</a>
         <a href="/apps/">Apps</a>
-        <a href="/privacy-policy/">Privacy</a>
-        <a href="/delete-account/">Delete account</a>
         <a href="/support/">Support</a>
-        <a href="/terms/">Terms</a>
-        <a href="/disclaimer/">Disclaimer</a>
+        <details class="nav-menu">
+          <summary>Policies</summary>
+          <div class="nav-menu-items">
+            <a href="/privacy-policy/">Privacy policies</a>
+            <a href="/delete-account/">Account and data deletion</a>
+            <a href="/terms/">Terms</a>
+            <a href="/disclaimer/">Disclaimer</a>
+          </div>
+        </details>
       </div>
     </nav>
   </header>
@@ -335,7 +359,15 @@
   </main>
 
   <footer>
-    <div class="wrap"><span>© Anurag Dixit</span><a href="/apps/">Apps</a><a href="/privacy-policy/">Privacy</a><a href="/delete-account/">Delete account</a><a href="/support/">Support</a><a href="/terms/">Terms</a><a href="/disclaimer/">Disclaimer</a><a href="https://github.com/abhidixitt">GitHub</a></div>
+    <div class="wrap">
+      <div class="footer-grid">
+        <div><a class="footer-brand" href="/">Anurag Dixit</a><p class="footer-copy">ERP operations and practical web and mobile applications.</p></div>
+        <div><h2 class="footer-heading">Explore</h2><nav class="footer-list" aria-label="Explore"><a href="/apps/">Apps catalogue</a><a href="/#projects">Selected projects</a><a href="/support/">Application support</a><a href="https://github.com/abhidixitt">GitHub</a></nav></div>
+        <div><h2 class="footer-heading">Information</h2><nav class="footer-list" aria-label="Policies and contact"><a href="/privacy-policy/">Privacy policies</a><a href="/delete-account/">Account and data deletion</a><a href="/terms/">Terms and conditions</a><a href="/disclaimer/">Disclaimer</a><a href="mailto:abhidixit9536@gmail.com">Email Anurag</a></nav></div>
+      </div>
+      <div class="footer-bottom">© <span id="copyright-year">2026</span> Anurag Dixit</div>
+    </div>
   </footer>
+  <script>document.getElementById('copyright-year').textContent = new Date().getFullYear();</script>
 </body>
 </html>
