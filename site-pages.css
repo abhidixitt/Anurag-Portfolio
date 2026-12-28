@@ -26,6 +26,7 @@ img { display: block; max-width: 100%; }
 .nav-links a { color: var(--muted); text-decoration: none; font-size: .88rem; font-weight: 600; }
 .nav-links a:hover { color: var(--accent); }
 .page-main { min-height: calc(100vh - 150px); padding: 62px 0 78px; }
+.app-catalogue { --content: 900px; }
 .page-heading { max-width: 760px; margin: 0 0 32px; }
 .eyebrow { margin: 0 0 12px; color: var(--accent); font-size: .78rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
 h1, h2, h3, p { margin-top: 0; }
@@ -40,21 +41,30 @@ h3 { margin-bottom: 7px; font-size: 1.12rem; line-height: 1.3; letter-spacing: -
 .panel p, .panel li { color: var(--muted); }
 .panel h2, .panel h3 { color: var(--ink); }
 .app-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
-.app-card { min-width: 0; overflow: hidden; }
-.app-art { position: relative; height: 220px; overflow: hidden; border-bottom: 1px solid var(--line); background: #eef2f7; }
-.app-art img { position: absolute; inset: 14px; width: calc(100% - 28px); height: calc(100% - 28px); max-width: none; object-fit: contain; }
+.app-card { display: flex; min-width: 0; flex-direction: column; overflow: hidden; }
+.app-art { display: grid; height: 320px; flex: none; place-items: center; overflow: hidden; padding: 18px; border-bottom: 1px solid var(--line); background: #eef2f7; }
+.phone-frame { position: relative; width: min(46%, 128px); height: 280px; flex: none; padding: 6px; border: 1px solid #34434a; border-radius: 29px; background: #111a20; box-shadow: 0 18px 34px rgba(22, 36, 43, .22), 0 0 0 2px rgba(255,255,255,.82); }
+.phone-frame::before { position: absolute; z-index: 1; top: 7px; left: 50%; width: 42px; height: 10px; transform: translateX(-50%); border-radius: 999px; background: #111a20; content: ""; }
+.phone-frame img { width: 100%; height: 100%; border-radius: 22px; object-fit: cover; }
+.browser-preview { width: min(100%, 260px); overflow: hidden; border: 1px solid #c9d2db; border-radius: 8px; background: #fff; box-shadow: 0 15px 30px rgba(31, 46, 66, .16); }
+.browser-preview img { width: 100%; height: auto; }
 .app-art.cipet { background: #e7eff7; }
 .app-art.arrow { background: #f6f1e4; }
 .app-art.milk { background: #edf7f9; }
 .app-art.repx { background: #e9f4e2; }
 .app-art.patient { background: #eaf2f7; }
 .app-art.mapcam { background: #e8f5ed; }
-.app-card-body { min-width: 0; padding: 20px; }
-.app-card-body h2, .app-card-body p, .link-row a { overflow-wrap: anywhere; }
+.app-card-body { display: flex; min-width: 0; flex: 1; flex-direction: column; padding: 18px; }
+.app-card-body h2 { margin-bottom: 8px; font-size: 1.1rem; letter-spacing: -.025em; }
+.app-card-body p, .link-row a { overflow-wrap: anywhere; }
 .app-card-body p { margin-bottom: 12px; color: var(--muted); }
+.app-actions { margin-top: auto; padding-top: 10px; }
 .meta { margin: 0 0 12px; color: var(--muted); font-size: .88rem; }
 .link-row { display: flex; flex-wrap: wrap; gap: 8px 14px; font-size: .9rem; font-weight: 700; }
 .link-row a { text-decoration-thickness: 1px; }
+.walkthrough { margin-top: 13px; }
+.walkthrough summary { width: fit-content; color: var(--accent); cursor: pointer; font-size: .9rem; font-weight: 750; }
+.walkthrough[open] video { display: block; width: 100%; margin-top: 10px; border-radius: 10px; background: #111827; }
 .policy-section { scroll-margin-top: 18px; margin-top: 18px; }
 .policy-section h2 { margin-bottom: 10px; }
 .policy-section p, .policy-section li { color: var(--muted); }
@@ -81,7 +91,8 @@ h3 { margin-bottom: 7px; font-size: 1.12rem; line-height: 1.3; letter-spacing: -
   .nav-links a { font-size: .82rem; }
   .page-main { padding: 42px 0 58px; }
   .app-grid { grid-template-columns: 1fr; }
-  .app-art { height: 240px; }
+  .app-art { height: 320px; }
+  .phone-frame { width: 128px; height: 280px; }
   .panel { padding: 19px; }
   .footer-grid { grid-template-columns: 1fr 1fr; gap: 22px; }
   .footer-grid > :first-child { grid-column: 1 / -1; }
