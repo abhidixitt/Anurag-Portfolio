@@ -43,13 +43,6 @@
     .nav-links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
     .nav-links a { color: var(--muted); text-decoration: none; font-size: .92rem; font-weight: 600; }
     .nav-links a:hover { color: var(--accent); }
-    .nav-menu { position: relative; }
-    .nav-menu summary { color: var(--muted); cursor: pointer; font-size: .92rem; font-weight: 600; list-style: none; }
-    .nav-menu summary::-webkit-details-marker { display: none; }
-    .nav-menu summary::after { content: "⌄"; margin-left: 5px; color: var(--muted); }
-    .nav-menu[open] .nav-menu-items { position: absolute; z-index: 5; top: calc(100% + 12px); right: 0; display: grid; min-width: 190px; padding: 8px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); box-shadow: 0 12px 28px rgba(23,32,43,.12); }
-    .nav-menu-items a { padding: 8px 10px; border-radius: 7px; white-space: nowrap; }
-    .nav-menu-items a:hover { background: var(--soft); }
     main { overflow: hidden; }
     .hero { padding: 80px 0 72px; }
     .hero-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(250px, .65fr); align-items: start; gap: 64px; }
@@ -143,7 +136,6 @@
       .nav { align-items: flex-start; flex-direction: column; padding: 14px 0; gap: 8px; }
       .nav-links { gap: 8px 16px; }
       .nav-links a { font-size: .85rem; }
-      .nav-menu summary { font-size: .85rem; }
       .projects { grid-template-columns: 1fr; }
       .phone-device { width: min(58%, 220px); }
       .project { padding: 0; }
@@ -166,16 +158,6 @@
         <a href="#education">Education</a>
         <a href="#contact">Contact</a>
         <a href="/apps/">Apps</a>
-        <a href="/support/">Support</a>
-        <details class="nav-menu">
-          <summary>Policies</summary>
-          <div class="nav-menu-items">
-            <a href="/privacy-policy/">Privacy policies</a>
-            <a href="/delete-account/">Account and data deletion</a>
-            <a href="/terms/">Terms</a>
-            <a href="/disclaimer/">Disclaimer</a>
-          </div>
-        </details>
       </div>
     </nav>
   </header>
