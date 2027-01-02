@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -310,12 +310,12 @@
             </div>
           </article>
           <article class="card project">
-            <div class="app-stage arrow-stage" aria-label="ArrowNixx running on a smartphone"><div class="phone-device"><span class="phone-camera" aria-hidden="true"></span><img class="phone-screen" src="images/arrowquill-home.webp" width="420" height="947" alt="ArrowNixx home screen on a smartphone" loading="lazy" decoding="async"></div></div>
+            <div class="app-stage arrow-stage" aria-label="ArrowNixx running on a smartphone"><div class="phone-device"><span class="phone-camera" aria-hidden="true"></span><img class="phone-screen" src="images/arrownixx-home.png" width="420" height="947" alt="ArrowNixx home screen on a smartphone" loading="lazy" decoding="async"></div></div>
             <div class="project-content">
               <div class="project-title"><h3>ArrowNixx</h3></div>
               <p>An arrow-based puzzle journal with a guided path-clearing journey and themed worlds.</p>
               <div class="project-links"><a href="https://github.com/abhidixitt/Arrow-quill">Source code</a></div>
-              <details class="walkthrough"><summary>Watch walkthrough</summary><video class="project-video" controls playsinline preload="none" poster="images/poster-arrowquill.webp" aria-label="ArrowNixx project walkthrough"><source src="images/ArrowNixx_Widescreen_Promo.mp4" type="video/mp4">Your browser cannot play this video.</video></details>
+              <details class="walkthrough"><summary>Watch walkthrough</summary><video class="project-video" controls playsinline preload="none" poster="images/arrownixx-poster.png" aria-label="ArrowNixx project walkthrough"><source src="images/ArrowNixx_Widescreen_Promo.mp4" type="video/mp4">Your browser cannot play this video.</video></details>
             </div>
           </article>
           <article class="card project">
@@ -405,9 +405,9 @@
         <div><h2 class="footer-heading">Explore</h2><nav class="footer-list" aria-label="Explore"><a href="/apps/">Apps catalogue</a><a href="/#projects">Selected projects</a><a href="/support/">Application support</a><a href="https://github.com/abhidixitt">GitHub</a></nav></div>
         <div><h2 class="footer-heading">Information</h2><nav class="footer-list" aria-label="Policies and contact"><a href="/privacy-policy/">Privacy policies</a><a href="/delete-account/">Account and data deletion</a><a href="/terms/">Terms and conditions</a><a href="/disclaimer/">Disclaimer</a><a href="mailto:contact@anuragdixit.dev">Contact Anurag</a></nav></div>
       </div>
-      <div class="footer-bottom">© <span id="copyright-year">2027</span> Anurag Dixit</div>
+      <div class="footer-bottom">© <span class="copyright-year">2027</span> Anurag Dixit</div>
     </div>
   </footer>
-  <script>document.getElementById('copyright-year').textContent = new Date().getFullYear();</script>
+  <script>document.querySelectorAll('.copyright-year').forEach((el) => { el.textContent = new Date().getFullYear(); });</script>
 </body>
 </html>
